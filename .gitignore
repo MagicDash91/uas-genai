@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+data/telco.db
+data/telco.tmp
+data/reports/
+eval/runs/
+frontend/node_modules/
+frontend/.next/
+.deepeval/
+data/cdc/
+*.stackdump

@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background: #f6f7f9;
+  color: #0f172a;
+}
+
+.prose-sm h1 { font-size: 1.25rem; font-weight: 700; margin: 0.75rem 0 0.5rem; }
+.prose-sm h2 { font-size: 1.05rem; font-weight: 650; margin: 1.1rem 0 0.4rem; color: #0f172a; }
+.prose-sm h3 { font-size: 0.95rem; font-weight: 600; margin: 0.9rem 0 0.3rem; }
+.prose-sm p { margin: 0.4rem 0; line-height: 1.6; }
+.prose-sm ul { list-style: disc; padding-left: 1.25rem; margin: 0.4rem 0; }
+.prose-sm ol { list-style: decimal; padding-left: 1.25rem; margin: 0.4rem 0; }
+.prose-sm li { margin: 0.2rem 0; line-height: 1.55; }
+.prose-sm strong { font-weight: 650; }
+.prose-sm code { font-family: theme("fontFamily.mono"); font-size: 0.8em; background: #f1f5f9; padding: 0.1rem 0.3rem; border-radius: 4px; }
+.prose-sm table { width: 100%; border-collapse: collapse; margin: 0.6rem 0; font-size: 0.8rem; }
+.prose-sm th { text-align: left; background: #f1f5f9; font-weight: 600; }
+.prose-sm th, .prose-sm td { border: 1px solid #e2e8f0; padding: 0.35rem 0.55rem; vertical-align: top; }
+.prose-sm blockquote { border-left: 3px solid #f59e0b; padding-left: 0.75rem; color: #92400e; }
+
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
