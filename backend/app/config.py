@@ -29,6 +29,19 @@ TOP_K = 5
 RETRIEVAL_CANDIDATES = 20
 HYBRID_ALPHA = 0.7
 MAX_ITERATIONS = 1  # how often the RAG path may rewrite its query
+# Reranking: hybrid search returns RETRIEVAL_CANDIDATES chunks, a local multilingual cross-encoder scores each
+# (question, chunk) pair and the best top_k are kept. Targets the low Contextual Relevancy in the DeepEval runs.
+RERANK_MODEL = os.getenv("RERANK_MODEL", "BAAI/bge-reranker-v2-m3")
+RERANK_MAX_LENGTH = int(os.getenv("RERANK_MAX_LENGTH", "512"))
+# HyDE: the LLM writes a short hypothetical answer passage; the dense search embeds that passage instead of the
+# question (BM25 and the reranker still use the question). Off by default: it costs one extra LLM call.
+
+# Observability: LangSmith tracing of the LangGraph run, every Claude call, retrieval, reranking and tools.
+# Enabled with LANGSMITH_TRACING=true + LANGSMITH_API_KEY in .env (read by the langsmith SDK itself).
+LANGSMITH_TRACING = os.getenv("LANGSMITH_TRACING", os.getenv("LANGCHAIN_TRACING_V2", "")).lower() == "true" \
+    and bool(os.getenv("LANGSMITH_API_KEY") or os.getenv("LANGCHAIN_API_KEY"))
+LANGSMITH_PROJECT = os.getenv("LANGSMITH_PROJECT", os.getenv("LANGCHAIN_PROJECT", "uas-genai-churn-copilot"))
+os.environ.setdefault("LANGSMITH_PROJECT", LANGSMITH_PROJECT)
 
 # Data agents
 AGENT_MAX_ATTEMPTS = 3
@@ -78,14 +91,18 @@ CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:3030,http://127.0.0.1
 
 def default_settings() -> dict:
     """Per-request settings (sent by the UI); never stored globally so users don't affect each other."""
-    return {"guardrails": True, "top_k": TOP_K, "retrieval_mode": "hybrid", "alpha": HYBRID_ALPHA}
+    return {"guardrails": True, "top_k": TOP_K, "retrieval_mode": "hybrid", "alpha": HYBRID_ALPHA,
+            "rerank": True, "hyde": False}
 
 
 def merge_settings(raw: dict | None) -> dict:
     s = default_settings()
     for k, v in (raw or {}).items():
         if k in s and v is not None:
-            s[k] = type(s[k])(v)
+            if isinstance(s[k], bool):  # bool("false") would be True
+                s[k] = v if isinstance(v, bool) else str(v).lower() in ("1", "true", "yes", "on")
+            else:
+                s[k] = type(s[k])(v)
     s["top_k"] = max(1, min(10, s["top_k"]))
     s["alpha"] = max(0.0, min(1.0, s["alpha"]))
     if s["retrieval_mode"] not in ("hybrid", "dense", "bm25"):

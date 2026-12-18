@@ -9,6 +9,7 @@ from functools import lru_cache
 from typing import TypeVar
 
 import anthropic
+from langsmith import traceable
 from pydantic import BaseModel
 
 from . import config
@@ -73,6 +74,39 @@ def get_client() -> anthropic.Anthropic:
 REFUSED = "The model declined to answer this request."
 
 
+# ---------------------------------------------------------------- LangSmith tracing
+# The installed langsmith (0.1.x) has no wrap_anthropic, so each Claude call is a traced "llm" run: inputs are
+# shown as chat messages, outputs carry the text and usage_metadata (LangSmith computes tokens and cost from it).
+def _trace_inputs(inputs: dict) -> dict:
+    kw = inputs.get("kwargs") or {}
+    msgs = ([{"role": "system", "content": kw["system"]}] if kw.get("system") else []) + list(kw.get("messages", []))
+    out = {"messages": msgs, "model": kw.get("model"), "effort": (kw.get("output_config") or {}).get("effort")}
+    if kw.get("output_format") is not None:
+        out["output_schema"] = getattr(kw["output_format"], "__name__", str(kw["output_format"]))
+    return out
+
+
+def _trace_outputs(response) -> dict:
+    u = getattr(response, "usage", None)
+    text = "".join(getattr(b, "text", "") for b in getattr(response, "content", []) if getattr(b, "type", "") == "text")
+    inp = ((getattr(u, "input_tokens", 0) or 0) + (getattr(u, "cache_read_input_tokens", 0) or 0)
+           + (getattr(u, "cache_creation_input_tokens", 0) or 0)) if u else 0
+    out = (getattr(u, "output_tokens", 0) or 0) if u else 0
+    return {"choices": [{"message": {"role": "assistant", "content": text}}],
+            "stop_reason": getattr(response, "stop_reason", None),
+            "usage_metadata": {"input_tokens": inp, "output_tokens": out, "total_tokens": inp + out}}
+
+
+@traceable(run_type="llm", name="Claude", process_inputs=_trace_inputs, process_outputs=_trace_outputs)
+def _call(kwargs: dict, parse: bool = False):
+    messages = get_client().messages
+    return messages.parse(**kwargs) if parse else messages.create(**kwargs)
+
+
+def _meta(model: str) -> dict:
+    return {"metadata": {"ls_provider": "anthropic", "ls_model_name": model, "ls_model_type": "chat"}}
+
+
 def ask(prompt: str, effort: str = "medium", system: str | None = None, model: str | None = None) -> str:
     """Return the text of Claude's reply (thinking blocks are skipped)."""
     model = model or config.LLM_MODEL
@@ -80,7 +114,7 @@ def ask(prompt: str, effort: str = "medium", system: str | None = None, model: s
                   messages=[{"role": "user", "content": prompt}])
     if system:
         kwargs["system"] = system
-    response = get_client().messages.create(**kwargs)
+    response = _call(kwargs, langsmith_extra=_meta(model))
     _record(model, response.usage)
     if response.stop_reason == "refusal":
         return REFUSED
@@ -95,7 +129,7 @@ def ask_json(prompt: str, schema: type[T], effort: str = "low", system: str | No
                   messages=[{"role": "user", "content": prompt}], output_format=schema)
     if system:
         kwargs["system"] = system
-    response = get_client().messages.parse(**kwargs)
+    response = _call(kwargs, parse=True, langsmith_extra=_meta(model))
     _record(model, response.usage)
     if response.stop_reason == "refusal" or response.parsed_output is None:
         raise RuntimeError(REFUSED)

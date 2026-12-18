@@ -6,6 +6,8 @@ Tools are kept in a dict keyed by name, so the LLM's choices are looked up relia
 """
 from functools import lru_cache
 
+from langsmith import traceable
+
 from . import config
 
 KB_TOOL = "KnowledgeBase"
@@ -85,6 +87,7 @@ def available_tools() -> list[str]:
     return [KB_TOOL, *external_tools()]
 
 
+@traceable(run_type="tool", name="ExternalTool")
 def run_tool(name: str, query: str, limit: int = 3000) -> dict:
     """Run one external tool; failures are returned as data so one bad tool never breaks the answer."""
     err = None

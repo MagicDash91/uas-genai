@@ -11,6 +11,7 @@ export default function Knowledge() {
   const [query, setQuery] = useState("What is the budget cap for retention offers?");
   const [mode, setMode] = useState("hybrid");
   const [alpha, setAlpha] = useState(0.7);
+  const [rerank, setRerank] = useState(false);
   const [hits, setHits] = useState<any[] | null>(null);
   const [searching, setSearching] = useState(false);
 
@@ -36,7 +37,7 @@ export default function Knowledge() {
   }
   async function search() {
     setSearching(true);
-    try { setHits(await postJSON("/api/knowledge/search", { query, mode, alpha, k: 5 })); } catch (e: any) { setError(e.message); }
+    try { setHits(await postJSON("/api/knowledge/search", { query, mode, alpha, k: 5, rerank })); } catch (e: any) { setError(e.message); }
     setSearching(false);
   }
 
@@ -87,6 +88,7 @@ export default function Knowledge() {
                 <button key={m} onClick={() => setMode(m)} className={`rounded-md border px-2 py-1 ${mode === m ? "border-brand bg-brand-soft text-brand-dark" : "border-slate-200"}`}>{m}</button>
               ))}
               {mode === "hybrid" && <label className="flex items-center gap-2">α {alpha.toFixed(1)}<input type="range" min={0} max={1} step={0.1} value={alpha} onChange={(e) => setAlpha(+e.target.value)} className="accent-brand" /></label>}
+              <label className="flex items-center gap-1.5" title="Cross-encoder re-scores the 20 fused candidates"><input type="checkbox" checked={rerank} onChange={(e) => setRerank(e.target.checked)} className="accent-brand" /> rerank</label>
             </div>
             {hits && (
               <ol className="space-y-2">
@@ -96,7 +98,7 @@ export default function Knowledge() {
                       <span className="font-semibold">#{i + 1}</span>
                       <span className="font-medium text-ink">{h.source}</span>
                       <span className="text-ink-mute">{h.kind === "pptx" ? "slide" : "page"} {h.page}</span>
-                      <Badge tone="teal">score {h.score}</Badge>
+                      {h.rerank_score != null ? <><Badge tone="violet">rerank {h.rerank_score}</Badge><Badge>fusion #{h.fusion_rank}</Badge></> : <Badge tone="teal">score {h.score}</Badge>}
                       <Badge>dense #{h.dense_rank ?? "-"}</Badge>
                       <Badge>bm25 #{h.bm25_rank ?? "-"}</Badge>
                     </div>

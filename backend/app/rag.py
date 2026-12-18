@@ -18,8 +18,11 @@ import threading
 import time
 from types import SimpleNamespace
 
+from functools import lru_cache
+
 import numpy as np
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langsmith import traceable
 from qdrant_client import QdrantClient, models
 from rank_bm25 import BM25Okapi
 
@@ -127,10 +130,15 @@ class _SearchMixin:
         return [(s.chunks[i]["chunk_id"], float(scores[i])) for i in np.argsort(-scores)[:n] if scores[i] > 0]
 
     def search(self, query: str, k: int = config.TOP_K, mode: str = "hybrid",
-               alpha: float = config.HYBRID_ALPHA) -> list[dict]:
+               alpha: float = config.HYBRID_ALPHA, rerank: bool = False, dense_query: str | None = None) -> list[dict]:
+        """Fused search. rerank: score the RETRIEVAL_CANDIDATES fused hits with the cross-encoder, keep the best k.
+        dense_query: text to embed instead of the query (HyDE passage); BM25 and the reranker keep the query."""
+        return _traced_search(self, query, k, mode, alpha, rerank, dense_query)
+
+    def _fused(self, query: str, k: int, mode: str, alpha: float, dense_query: str | None) -> list[dict]:
         s = self.s  # one consistent snapshot for the whole search
         n = max(config.RETRIEVAL_CANDIDATES, k)
-        lists = {"dense": self.dense_search(query, n) if mode != "bm25" else [],
+        lists = {"dense": self.dense_search(dense_query or query, n) if mode != "bm25" else [],
                  "bm25": self.bm25_search(query, n, s) if mode != "dense" else []}
         weights = {"dense": alpha, "bm25": 1 - alpha} if mode == "hybrid" else {"dense": 1.0, "bm25": 1.0}
         fused: dict[int, dict] = {}
@@ -146,7 +154,59 @@ class _SearchMixin:
         ranked = [kv for kv in sorted(fused.items(), key=lambda kv: -kv[1]["score"]) if kv[0] in s.by_id][:k]
         return [{"chunk_id": str(cid), "source": s.by_id[cid]["source"], "page": s.by_id[cid]["page"],
                  "kind": s.by_id[cid]["kind"], "content": s.by_id[cid]["text"], "score": round(f["score"], 4),
-                 "dense_rank": f["dense_rank"], "bm25_rank": f["bm25_rank"]} for cid, f in ranked]
+                 "dense_rank": f["dense_rank"], "bm25_rank": f["bm25_rank"], "fusion_rank": r}
+                for r, (cid, f) in enumerate(ranked, 1)]
+
+
+# ---------------------------------------------------------------- reranking (cross-encoder)
+_rerank_lock = threading.Lock()
+
+
+@lru_cache(maxsize=1)
+def get_reranker():
+    """Local multilingual cross-encoder (no API key, no cost); loaded on first use."""
+    from sentence_transformers import CrossEncoder
+
+    return CrossEncoder(config.RERANK_MODEL, max_length=config.RERANK_MAX_LENGTH)
+
+
+def _retriever_outputs(hits: list[dict]) -> dict:
+    """LangSmith shows retriever runs as documents with metadata."""
+    return {"documents": [{"page_content": h["content"][:1500], "type": "Document",
+                           "metadata": {k: h.get(k) for k in ("source", "page", "score", "rerank_score",
+                                                              "fusion_rank", "dense_rank", "bm25_rank")}}
+                          for h in hits]}
+
+
+@traceable(run_type="retriever", name="Rerank (cross-encoder)", process_outputs=_retriever_outputs,
+           process_inputs=lambda i: {"query": i.get("query"), "candidates": len(i.get("hits") or []), "k": i.get("k")})
+def rerank(query: str, hits: list[dict], k: int) -> list[dict]:
+    """Score every (query, chunk) pair with the cross-encoder and keep the best k (fusion_rank shows the old order)."""
+    if not hits:
+        return []
+    with _rerank_lock:  # the model is shared between request threads
+        scores = get_reranker().predict([(query, h["content"]) for h in hits], batch_size=8, show_progress_bar=False)
+    order = sorted(range(len(hits)), key=lambda i: -float(scores[i]))[:k]
+    return [{**hits[i], "rerank_score": round(float(scores[i]), 4)} for i in order]
+
+
+@traceable(run_type="retriever", name="Hybrid search", process_outputs=_retriever_outputs,
+           process_inputs=lambda i: {k: i.get(k) for k in ("query", "k", "mode", "alpha", "rerank", "dense_query")})
+def _traced_search(index, query: str, k: int, mode: str, alpha: float, rerank_on: bool,
+                   dense_query: str | None) -> list[dict]:
+    global _rerank_failed_at
+    if not rerank_on or time.monotonic() - _rerank_failed_at < 300:  # model unavailable: retry every 5 min
+        return index._fused(query, k, mode, alpha, dense_query)
+    candidates = index._fused(query, max(config.RETRIEVAL_CANDIDATES, k), mode, alpha, dense_query)
+    try:
+        return rerank(query, candidates, k)
+    except Exception as e:  # e.g. the model could not be downloaded: answer with the fused order instead
+        _rerank_failed_at = time.monotonic()
+        print(f"[rag] reranker unavailable ({type(e).__name__}: {str(e)[:150]}); using fused ranking")
+        return candidates[:k]
+
+
+_rerank_failed_at = -1e9
 
 
 class HybridIndex(_SearchMixin):
@@ -233,12 +293,13 @@ class LiveHybridIndex(_SearchMixin):
             self.sync_stats = {"mode": "cdc", "last_refresh": time.strftime("%Y-%m-%d %H:%M:%S"), "chunks": len(chunks)}
             return True
 
-    def search(self, query: str, k: int = config.TOP_K, mode: str = "hybrid", alpha: float = config.HYBRID_ALPHA):
+    def search(self, query: str, k: int = config.TOP_K, mode: str = "hybrid", alpha: float = config.HYBRID_ALPHA,
+               rerank: bool = False, dense_query: str | None = None):
         try:
             self.refresh()
         except Exception as e:  # Qdrant hiccup: keep serving the last good snapshot
             print(f"[rag] live refresh failed: {e}")
-        return super().search(query, k, mode, alpha)
+        return super().search(query, k, mode, alpha, rerank, dense_query)
 
 
 _index = None

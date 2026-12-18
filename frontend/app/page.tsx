@@ -32,7 +32,8 @@ function StepView({ s }: { s: Step }) {
   if (s.node === "Router") body = <div><Badge tone={ROUTE_TONE[d.route]}>{d.route}</Badge> <span className="text-ink-mute">{d.route_reason}</span></div>;
   if (s.node === "Retrieve") body = (d.chunks || []).map((c: any, i: number) => (
     <div key={i} className="truncate">[KB{i + 1}] {c.source} · {c.kind === "pptx" ? "slide" : "p."} {c.page}
-      <span className="text-ink-mute"> · score {c.score} · dense #{c.dense_rank ?? "-"} · bm25 #{c.bm25_rank ?? "-"}</span></div>));
+      <span className="text-ink-mute">{c.rerank_score != null ? <> · rerank {c.rerank_score} (fusion #{c.fusion_rank})</> : <> · score {c.score}</>} · dense #{c.dense_rank ?? "-"} · bm25 #{c.bm25_rank ?? "-"}</span></div>));
+  if (s.node === "Retrieve" && d.hyde_passage) body = <>{body}<div className="mt-1 text-ink-mute"><Badge tone="violet">HyDE</Badge> {d.hyde_passage}</div></>;
   if (s.node === "ToolSelection") body = <div className="space-y-1"><div className="flex flex-wrap gap-1">{(d.selected_tools || []).map((t: string) => <Badge key={t} tone={t === "KnowledgeBase" ? "violet" : "amber"}>{t}</Badge>)}</div><div className="text-ink-mute">{d.tool_reason}</div></div>;
   if (s.node === "Retrieve" && d.external_docs?.length) body = <>{body}{d.external_docs.map((x: any, i: number) => (
     <div key={`t${i}`} className="truncate">[T{i + 1}] {x.tool}: {x.error ? <span className="text-rose-600">{x.error}</span> : <span className="text-ink-mute">{x.chars} chars for “{x.query}”</span>}</div>))}</>;
@@ -75,6 +76,7 @@ function Answer({ m }: { m: Msg }) {
         {r.grounded === false && <Badge tone="amber">grounding warning</Badge>}
         {m.ms && <Badge>{(m.ms / 1000).toFixed(1)}s</Badge>}
         {r.usage && <Badge>{usd(r.usage.total_cost_usd)}</Badge>}
+        {r.trace_url && <a href={r.trace_url} target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-brand hover:underline">LangSmith trace ↗</a>}
       </div>
       <Markdown>{r.answer}</Markdown>
       {r.chart && <div className="rounded-lg border border-slate-200 p-2"><SpecChart spec={r.chart} /></div>}
@@ -125,7 +127,7 @@ export default function Copilot() {
   const [input, setInput] = useState("");
   const [selected, setSelected] = useState<number | null>(null);
   const [bigGraph, setBigGraph] = useState(false);
-  const [settings, setSettings] = useState({ guardrails: true, top_k: 5, retrieval_mode: "hybrid", alpha: 0.7 });
+  const [settings, setSettings] = useState({ guardrails: true, top_k: 5, retrieval_mode: "hybrid", alpha: 0.7, rerank: true, hyde: false });
   const bottom = useRef<HTMLDivElement>(null);
   const busy = msgs.some((m) => m.running);
 
@@ -250,6 +252,14 @@ export default function Copilot() {
             <label className="flex items-center justify-between gap-2">
               <span>Guardrails</span>
               <input type="checkbox" checked={settings.guardrails} onChange={(e) => setSettings({ ...settings, guardrails: e.target.checked })} className="h-4 w-4 accent-brand" />
+            </label>
+            <label className="flex items-center justify-between gap-2" title="A cross-encoder re-scores the 20 fused candidates and keeps the best top-k">
+              <span>Rerank (cross-encoder)</span>
+              <input type="checkbox" checked={settings.rerank} onChange={(e) => setSettings({ ...settings, rerank: e.target.checked })} className="h-4 w-4 accent-brand" />
+            </label>
+            <label className="flex items-center justify-between gap-2" title="The LLM writes a hypothetical answer passage; the vector search embeds it instead of the question (one extra LLM call)">
+              <span>HyDE query expansion</span>
+              <input type="checkbox" checked={settings.hyde} onChange={(e) => setSettings({ ...settings, hyde: e.target.checked })} className="h-4 w-4 accent-brand" />
             </label>
             <label className="block">
               <span className="text-xs text-ink-mute">Retrieval mode</span>

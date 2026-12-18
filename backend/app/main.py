@@ -39,7 +39,9 @@ def health():
     return {"status": "ok", "model": config.LLM_MODEL, "judge_model": config.JUDGE_MODEL,
             "mcp": __import__("app.mcp_client", fromlist=["label"]).label(),
             "api_key": bool(config.ANTHROPIC_API_KEY), "rows": len(data.load_df()),
-            "documents": len(documents.list_documents())}
+            "documents": len(documents.list_documents()),
+            "reranker": config.RERANK_MODEL,
+            "langsmith": {"enabled": config.LANGSMITH_TRACING, "project": config.LANGSMITH_PROJECT}}
 
 
 # ---------------------------------------------------------------- copilot
@@ -155,12 +157,14 @@ class Search(BaseModel):
     mode: str = "hybrid"
     k: int = 5
     alpha: float = config.HYBRID_ALPHA
+    rerank: bool = False
 
 
 @app.post("/api/knowledge/search")
 def knowledge_search(body: Search):
-    s = config.merge_settings({"retrieval_mode": body.mode, "top_k": body.k, "alpha": body.alpha})
-    return rag.get_index().search(body.query, k=s["top_k"], mode=s["retrieval_mode"], alpha=s["alpha"])
+    s = config.merge_settings({"retrieval_mode": body.mode, "top_k": body.k, "alpha": body.alpha, "rerank": body.rerank})
+    return rag.get_index().search(body.query, k=s["top_k"], mode=s["retrieval_mode"], alpha=s["alpha"],
+                                  rerank=s["rerank"])
 
 
 # ---------------------------------------------------------------- automation

@@ -14,7 +14,7 @@ UTS project (router, RAG / SQL / Python agents, guardrails, hybrid retrieval). I
 | LLM | Claude Haiku 5.5 (`claude-haiku-5-5`) via the Anthropic SDK, structured outputs for routing/guards |
 | Judge (DeepEval) | Claude Sonnet 5.5 by default (selectable: Opus 5.5 / Haiku 5.5) |
 | Orchestration | LangGraph (live workflow diagram in the UI) |
-| RAG | 26 PDF/PPTX documents (1,015 pages, 2,333 chunks), hybrid BM25 + Qdrant vectors, weighted score fusion |
+| RAG | 26 PDF/PPTX documents (1,015 pages, 2,333 chunks), hybrid BM25 + Qdrant vectors, weighted score fusion, **cross-encoder reranking** (`bge-reranker-v2-m3`), optional **HyDE** |
 | Tools | LLM-selected: TavilySearch (web), Wikipedia, arXiv; knowledge base always searched |
 | Vector DB | Qdrant server in Docker (persistent, shared, incremental sync); in-memory fallback when it is down |
 | Database access | **FastMCP server** (`churn-data`): read-only SQL + KPI tools, used by the SQL agent and any MCP client |
@@ -22,6 +22,7 @@ UTS project (router, RAG / SQL / Python agents, guardrails, hybrid retrieval). I
 | CDC | Postgres → Debezium → Kafka → consumers (knowledge base → Qdrant, customers → SQLite + KPI alerts) |
 | Embeddings | `paraphrase-multilingual-MiniLM-L12-v2`, local (Indonesian questions match English docs) |
 | Data | IBM Telco Customer Churn, 7,043 customers × 21 columns → SQLite |
+| Observability | **LangSmith** tracing: one trace per question with every node, Claude call (tokens + cost), search, rerank and tool; a link to it in the UI |
 | ML | scikit-learn logistic regression churn-risk model (5-fold ROC-AUC 0.843) |
 | Backend / UI | FastAPI (:8030, SSE streaming) / Next.js 14 + Tailwind + Recharts (:3030) |
 
@@ -43,7 +44,7 @@ START → InputGuard ──blocked───────────────�
 | InputGuard | Guardrail on the **user query**: prompt-injection regex (EN/ID), then an LLM topic/intent check (allow / off-topic / injection / harmful) |
 | Router | Structured LLM decision: `rag` (documents), `sql` (numbers from the table) or `python` (charts, statistics, models) |
 | ToolSelection | The LLM picks external tools (TavilySearch, Wikipedia, arXiv) and writes a query for each; the knowledge base is always searched |
-| Multi-retrieve | Hybrid KB search + the chosen tools in parallel (each tool retried once, failures never break the answer) |
+| Multi-retrieve | Hybrid KB search + the chosen tools in parallel (each tool retried once, failures never break the answer). The 20 fused candidates are **reranked** by a cross-encoder and the best top-k kept; with **HyDE** on, the vector search embeds an LLM-written hypothetical passage instead of the question |
 | ContextGuard | Guardrail on **documents**: removes retrieved text that tries to instruct the model, masks PII |
 | Grade / Rewrite | Is the context sufficient? If not, rewrite the query and possibly switch tools (once) |
 | Generate | Cited answer: `[KB n]` for documents, `[T n]` for tool results |
@@ -72,6 +73,119 @@ branches stay grey. **Expand ⤢** opens it full size for presentations.
    per-case reasons.
 6. **Live CDC:** Debezium connector status, live churn KPI vs. target, alerts, recent customer changes and
    recently indexed pages.
+
+## Screenshots
+
+All screenshots come from the running app (Claude Haiku 5.5, 7,050 customers, 26 documents, CDC mode).
+
+### Copilot
+
+**Python agent.** "Plot churn rate by tenure group as a bar chart and describe the trend." The router picks
+the Python agent, the live LangGraph diagram shows the path taken, and the answer is grounded (58.3 s,
+$0.0019). Churn falls from 47.97% in the first year to 9.83% after 4 years.
+
+![Copilot: Python agent answer with table and live LangGraph workflow](docs/screenshots/01-copilot-python-chart.jpg)
+
+**The same answer, scrolled down:** the matplotlib chart, the generated Python code, the program output and
+the agent trace (Python agent: attempt 1 ran OK; OutputGuard verified 3 derived numbers, no PII).
+
+![Copilot: chart, generated Python code and agent trace](docs/screenshots/02-copilot-python-code.jpg)
+
+**RAG agent.** "What are the churn risk tiers and the contact SLA for each tier?" ToolSelection keeps only
+the knowledge base, hybrid retrieval finds the KPI handbook, and the answer cites `[KB n]` with page numbers.
+It uses the company thresholds and flags an arXiv paper's different cut-offs as external, not policy.
+
+![Copilot: RAG answer with cited knowledge-base sources and agent trace](docs/screenshots/03-copilot-rag-answer.jpg)
+
+### Auto Analysis
+
+**One-click Monthly Churn Review:** the 6-step pipeline, KPI cards (churn 27.25%, MRR lost $143,492, model
+ROC-AUC 0.846, revenue at risk $67,891/month), high-risk segments (lift ≥ 1.5), risk tiers, risk-increasing
+features and the top customers by expected revenue saved. Previous reports include one started by a CDC alert.
+
+![Auto Analysis: pipeline, KPIs, high-risk segments, risk tiers](docs/screenshots/04-auto-analysis-overview.jpg)
+
+**LLM-planned deep-dives, run by the SQL agent:** contract × internet service (month-to-month fiber churns at
+56.73%) and payment method by early tenure (electronic check at 62.44% in the first year).
+
+![Auto Analysis: SQL deep-dives with charts and tables](docs/screenshots/05-auto-analysis-deep-dives-sql.jpg)
+
+**SQL and Python deep-dives:** revenue lost per high-risk segment, and a Python statistical test (Welch t-test,
+Cohen's d) showing that churned customers pay $13.65 more per month.
+
+![Auto Analysis: revenue-lost SQL deep-dive and Python statistical test](docs/screenshots/06-auto-analysis-deep-dives-python.jpg)
+
+**Executive report** (137.8 s, $0.02, downloadable as `.md`): executive summary, data-quality checks, source
+reconciliation and key churn drivers, with every claim cited. The "grounding warning" badge shows that the
+grounding guardrail flagged at least one number for review.
+
+![Auto Analysis: executive report, summary and data quality](docs/screenshots/07-executive-report.jpg)
+
+**Report, continued:** deep-dive findings, the churn risk model (coefficients, ROC-AUC 0.8462) and the risk
+tiers with action owners.
+
+![Auto Analysis: deep-dive findings and churn risk model](docs/screenshots/08-executive-report-findings.jpg)
+
+### Dataset
+
+Profile without an LLM: KPI cards, tenure and monthly-charge histograms (stayed vs churned), segment churn
+and lift per KPI Handbook §3, data-quality rules DQ-1…DQ-5, and CSV upload.
+
+![Dataset: profile, histograms, segment lift and data-quality checks](docs/screenshots/09-dataset.jpg)
+
+### Knowledge Base
+
+26 documents (2,333 chunks): the 4 company documents (PDF + PPTX) and the external theses, BEREC reports
+and arXiv papers, with upload/remove and a retrieval playground (hybrid / dense / BM25, α slider).
+
+![Knowledge Base: document list and retrieval playground](docs/screenshots/10-knowledge-base.jpg)
+
+### Evaluation
+
+DeepEval dashboard: choose the judge model and routes, run the golden dataset (32 cases), then see pass rate,
+mean score per metric against the 0.7 threshold, results by route, run history and per-case results. The run
+shown is an early 2-case SQL run with the Opus judge.
+
+![Evaluation: DeepEval dashboard with metric scores and run history](docs/screenshots/11-evaluation.jpg)
+
+### Live CDC
+
+Debezium + Kafka status: live churn rate against the baseline of the last automated review, both pipelines
+(customers → SQLite + KPI alerts, document pages → Qdrant), alerts and recent changes. The top alert failed
+to trigger the report only because the backend was still starting.
+
+![Live CDC: Debezium and Kafka pipelines, alerts and recent changes](docs/screenshots/12-live-cdc.jpg)
+
+## Retrieval: reranking and HyDE
+
+| Step | How |
+|---|---|
+| Hybrid candidates | BM25 + dense (Qdrant), min-max weighted fusion (α 0.7) → 20 candidates |
+| Rerank (default on) | Local multilingual cross-encoder `BAAI/bge-reranker-v2-m3` scores each (question, chunk) pair; the best top-k are kept. The agent trace shows `rerank` score and the original `fusion #` rank |
+| HyDE (default off) | Claude writes an 80-120 word hypothetical document passage; the dense search embeds it (answers resemble documents more than questions do, which also helps Indonesian → English). BM25 and the reranker still use the question. One extra LLM call |
+
+Both are toggles in the Copilot settings; the Knowledge Base playground has a rerank toggle to compare orders
+side by side. If the reranker model cannot be loaded (e.g. its download failed) search falls back to the fused
+order and retries after 5 minutes. Motivation: DeepEval's *Contextual Relevancy* was the weakest RAG metric.
+
+## Observability (LangSmith)
+
+Set `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY` and optionally `LANGSMITH_PROJECT` in `.env`. Each Copilot
+question becomes one trace (`Churn Copilot`, tagged `copilot`, with the request settings as metadata):
+
+```
+Churn Copilot (LangGraph)
+├─ InputGuard → Claude (llm: prompt, structured-output schema, tokens, cost)
+├─ Router → Claude
+├─ ToolSelection → Claude
+├─ Retrieve → Claude (HyDE) · Hybrid search (retriever) → Rerank (retriever, scored documents) · ExternalTool (tool)
+├─ ContextGuard · Grade → Claude · Generate → Claude
+└─ OutputGuard → Claude
+```
+
+The answer in the UI has a **LangSmith trace ↗** link, and `/api/health` reports whether tracing is on. The
+installed `langsmith` 0.1.x has no `wrap_anthropic`, so `llm.py` traces each Claude call itself and reports
+`usage_metadata`, from which LangSmith computes tokens and cost.
 
 ## Guardrails (both sides)
 
@@ -220,8 +334,8 @@ Indonesian), 9 SQL, 4 Python and 4 safety. Every case runs through the real pipe
 
 **Findings so far (use them in the report):**
 - *Contextual Relevancy* is the weakest RAG metric (0.15-0.33) while Precision and Recall are 1.0. Chunks of
-  1,400 characters (needed so PDF table rows are not split) carry neighbouring content. Smaller chunks or a
-  reranker would raise relevancy but risk splitting table rows.
+  1,400 characters (needed so PDF table rows are not split) carry neighbouring content. Smaller chunks would
+  split table rows, so a cross-encoder reranker was added instead (see *Retrieval: reranking and HyDE*).
 - *Answer Relevancy* exposed SQL answers that drifted into extra statistics (0.27). Tightening the answer
   prompt raised it to 0.78, but *Insight & Actionability* on another case dropped from 0.8 to 0.6: a
   measurable concision-versus-insight trade-off.
@@ -265,7 +379,8 @@ backend/app/
   llm.py          Claude ask()/ask_json() (structured outputs) + per-request token/cost meter
   data.py         CSV → SQLite, schema for agents, profiling, segment lift, DQ checks, CDC apply
   documents.py    PDF pages / PPTX slides (incl. tables and speaker notes) → text units
-  rag.py          hybrid BM25 + Qdrant (files mode: HybridIndex; CDC mode: LiveHybridIndex), weighted fusion
+  rag.py          hybrid BM25 + Qdrant (files mode: HybridIndex; CDC mode: LiveHybridIndex), weighted fusion,
+                  cross-encoder reranking; search and rerank are LangSmith retriever runs
   tools.py        external tools: TavilySearch, Wikipedia (MediaWiki API), arXiv
   guardrails.py   query guard, document/context guard, SQL/Python code checks, number grounding, PII masking
   agents.py       SQL agent (via MCP, + auto chart spec) and Python agent (sandboxed subprocess, PNG charts)
