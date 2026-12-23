@@ -11,3 +11,6 @@ frontend/.next/
 .deepeval/
 data/cdc/
 *.stackdump
+data/qdrant_experiments/
+.ruff_cache/
+docs/LAPORAN_TEKNIS.pdf

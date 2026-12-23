@@ -1,0 +1,2696 @@
+{
+  "cases": 15,
+  "chunks": 2333,
+  "summary": [
+    {
+      "config": "BM25",
+      "k": 1,
+      "hit": 0.267,
+      "recall": 0.267,
+      "precision": 0.267,
+      "mrr": 0.469,
+      "context_chars": 784,
+      "latency_s": 0.006
+    },
+    {
+      "config": "BM25",
+      "k": 3,
+      "hit": 0.667,
+      "recall": 0.667,
+      "precision": 0.267,
+      "mrr": 0.469,
+      "context_chars": 2681,
+      "latency_s": 0.006
+    },
+    {
+      "config": "BM25",
+      "k": 5,
+      "hit": 0.733,
+      "recall": 0.733,
+      "precision": 0.173,
+      "mrr": 0.469,
+      "context_chars": 4711,
+      "latency_s": 0.006
+    },
+    {
+      "config": "BM25",
+      "k": 10,
+      "hit": 0.733,
+      "recall": 0.733,
+      "precision": 0.087,
+      "mrr": 0.469,
+      "context_chars": 10479,
+      "latency_s": 0.006
+    },
+    {
+      "config": "Dense",
+      "k": 1,
+      "hit": 0.133,
+      "recall": 0.133,
+      "precision": 0.133,
+      "mrr": 0.228,
+      "context_chars": 897,
+      "latency_s": 0.031
+    },
+    {
+      "config": "Dense",
+      "k": 3,
+      "hit": 0.333,
+      "recall": 0.333,
+      "precision": 0.111,
+      "mrr": 0.228,
+      "context_chars": 2953,
+      "latency_s": 0.031
+    },
+    {
+      "config": "Dense",
+      "k": 5,
+      "hit": 0.4,
+      "recall": 0.4,
+      "precision": 0.08,
+      "mrr": 0.228,
+      "context_chars": 5087,
+      "latency_s": 0.031
+    },
+    {
+      "config": "Dense",
+      "k": 10,
+      "hit": 0.4,
+      "recall": 0.4,
+      "precision": 0.04,
+      "mrr": 0.228,
+      "context_chars": 10439,
+      "latency_s": 0.031
+    },
+    {
+      "config": "Hybrid a=0.7",
+      "k": 1,
+      "hit": 0.2,
+      "recall": 0.2,
+      "precision": 0.2,
+      "mrr": 0.335,
+      "context_chars": 904,
+      "latency_s": 0.04
+    },
+    {
+      "config": "Hybrid a=0.7",
+      "k": 3,
+      "hit": 0.333,
+      "recall": 0.333,
+      "precision": 0.111,
+      "mrr": 0.335,
+      "context_chars": 2854,
+      "latency_s": 0.04
+    },
+    {
+      "config": "Hybrid a=0.7",
+      "k": 5,
+      "hit": 0.467,
+      "recall": 0.467,
+      "precision": 0.093,
+      "mrr": 0.335,
+      "context_chars": 4980,
+      "latency_s": 0.04
+    },
+    {
+      "config": "Hybrid a=0.7",
+      "k": 10,
+      "hit": 0.733,
+      "recall": 0.733,
+      "precision": 0.08,
+      "mrr": 0.335,
+      "context_chars": 10320,
+      "latency_s": 0.04
+    },
+    {
+      "config": "Hybrid + rerank (default)",
+      "k": 1,
+      "hit": 0.6,
+      "recall": 0.6,
+      "precision": 0.6,
+      "mrr": 0.717,
+      "context_chars": 1094,
+      "latency_s": 24.096
+    },
+    {
+      "config": "Hybrid + rerank (default)",
+      "k": 3,
+      "hit": 0.8,
+      "recall": 0.8,
+      "precision": 0.311,
+      "mrr": 0.717,
+      "context_chars": 3296,
+      "latency_s": 24.096
+    },
+    {
+      "config": "Hybrid + rerank (default)",
+      "k": 5,
+      "hit": 0.867,
+      "recall": 0.867,
+      "precision": 0.2,
+      "mrr": 0.717,
+      "context_chars": 5615,
+      "latency_s": 24.096
+    },
+    {
+      "config": "Hybrid + rerank (default)",
+      "k": 10,
+      "hit": 0.867,
+      "recall": 0.867,
+      "precision": 0.1,
+      "mrr": 0.717,
+      "context_chars": 11353,
+      "latency_s": 24.096
+    }
+  ],
+  "per_case": {
+    "BM25": [
+      {
+        "id": "rag-01",
+        "first_rank": 2,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 531
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 2253
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 5017
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 10864
+          }
+        },
+        "top10": [
+          "04_Q3_Churn_Review_Deck.pptx p2",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p46",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p40",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p4",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p75",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p75",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p154",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "03_Retention_Playbook_and_SOP.pdf p2"
+        ]
+      },
+      {
+        "id": "rag-02",
+        "first_rank": 3,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1394
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 3033
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 4051
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 9371
+          }
+        },
+        "top10": [
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "04_Q3_Churn_Review_Deck.pptx p9",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p21",
+          "04_Q3_Churn_Review_Deck.pptx p8",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p24",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p16",
+          "04_Q3_Churn_Review_Deck.pptx p2",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p23",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p16"
+        ]
+      },
+      {
+        "id": "rag-03",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 1392
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 4134
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 6324
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 13119
+          }
+        },
+        "top10": [
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p9",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p9",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p1",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p1",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p10"
+        ]
+      },
+      {
+        "id": "rag-04",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 463
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.6666666666666666,
+            "context_chars": 3222
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.4,
+            "context_chars": 5929
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 9795
+          }
+        },
+        "top10": [
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p28",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p1",
+          "15_MSc_NCI_Segmentation_and_Churn_Prediction.pdf p5",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p9",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p117",
+          "35_arXiv_2509.22654_Churn_ML_Analysis.pdf p5",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p5"
+        ]
+      },
+      {
+        "id": "rag-05",
+        "first_rank": 2,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 506
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 2211
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 4956
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 11773
+          }
+        },
+        "top10": [
+          "02_KPI_Handbook_Customer_Retention.pdf p2",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p5",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p2",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p5",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p3",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p5",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7"
+        ]
+      },
+      {
+        "id": "rag-06",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 1387
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 3914
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 6616
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 12406
+          }
+        },
+        "top10": [
+          "01_Data_Dictionary_Telco_Churn.pdf p2",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p106",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p109",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p106",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p5",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p107",
+          "25_BEREC_2026_Switching_and_Termination_of_Contracts.pdf p39",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p27",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p107",
+          "14_MSc_NCI_Churn_Prediction_Telecom_ML.pdf p18"
+        ]
+      },
+      {
+        "id": "rag-07",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 463
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 2949
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3356
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 8209
+          }
+        },
+        "top10": [
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "01_Data_Dictionary_Telco_Churn.pdf p2",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "04_Q3_Churn_Review_Deck.pptx p9",
+          "04_Q3_Churn_Review_Deck.pptx p1",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p78",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p145",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p78",
+          "02_KPI_Handbook_Customer_Retention.pdf p2",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p25"
+        ]
+      },
+      {
+        "id": "rag-08",
+        "first_rank": 5,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 531
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1312
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 1908
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 6779
+          }
+        },
+        "top10": [
+          "04_Q3_Churn_Review_Deck.pptx p2",
+          "04_Q3_Churn_Review_Deck.pptx p9",
+          "02_KPI_Handbook_Customer_Retention.pdf p2",
+          "04_Q3_Churn_Review_Deck.pptx p1",
+          "04_Q3_Churn_Review_Deck.pptx p8",
+          "03_Retention_Playbook_and_SOP.pdf p2",
+          "35_arXiv_2509.22654_Churn_ML_Analysis.pdf p4",
+          "30_arXiv_1904.00690_Churn_Big_Data_SNA.pdf p10",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p40",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p92"
+        ]
+      },
+      {
+        "id": "rag-09",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 1392
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.6666666666666666,
+            "context_chars": 2943
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.4,
+            "context_chars": 5508
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 11568
+          }
+        },
+        "top10": [
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "32_arXiv_2408.16284_Adaptive_Ensemble_Churn.pdf p8",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4",
+          "15_MSc_NCI_Segmentation_and_Churn_Prediction.pdf p20",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p9",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p53",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p45",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p3"
+        ]
+      },
+      {
+        "id": "rag-10",
+        "first_rank": 2,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1394
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 2971
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 5658
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 10782
+          }
+        },
+        "top10": [
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "04_Q3_Churn_Review_Deck.pptx p5",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p3",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p5",
+          "04_Q3_Churn_Review_Deck.pptx p2",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p23",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p4",
+          "04_Q3_Churn_Review_Deck.pptx p8"
+        ]
+      },
+      {
+        "id": "rag-11",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1092
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3367
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 5594
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 12391
+          }
+        },
+        "top10": [
+          "01_Data_Dictionary_Telco_Churn.pdf p2",
+          "14_MSc_NCI_Churn_Prediction_Telecom_ML.pdf p12",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p30",
+          "14_MSc_NCI_Churn_Prediction_Telecom_ML.pdf p11",
+          "30_arXiv_1904.00690_Churn_Big_Data_SNA.pdf p3",
+          "38_arXiv_1309.3945_Neural_Network_Churn.pdf p1",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p114",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p7",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p53",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p39"
+        ]
+      },
+      {
+        "id": "rag-12",
+        "first_rank": 2,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 337
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 3079
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 5181
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 11260
+          }
+        },
+        "top10": [
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p1",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p3",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p35",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p47",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p114",
+          "30_arXiv_1904.00690_Churn_Big_Data_SNA.pdf p4",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p101",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p54",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p70",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p117"
+        ]
+      },
+      {
+        "id": "rag-13",
+        "first_rank": 2,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 572
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 3250
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 4060
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 9462
+          }
+        },
+        "top10": [
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p25",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p7",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p25",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p3",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p1",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p133",
+          "30_arXiv_1904.00690_Churn_Big_Data_SNA.pdf p4",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p70",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p24",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p24"
+        ]
+      },
+      {
+        "id": "rag-14",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 175
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 393
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 2620
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 9356
+          }
+        },
+        "top10": [
+          "24_BEREC_2019_Public_Consultation_Outcome.pdf p1",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p1",
+          "22_BEREC_2018_Draft_Terminating_Contracts_Switching.pdf p1",
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p20",
+          "24_BEREC_2019_Public_Consultation_Outcome.pdf p3",
+          "25_BEREC_2026_Switching_and_Termination_of_Contracts.pdf p5",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p3",
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p18",
+          "22_BEREC_2018_Draft_Terminating_Contracts_Switching.pdf p7",
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p4"
+        ]
+      },
+      {
+        "id": "rag-15",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 134
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1183
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3890
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 10044
+          }
+        },
+        "top10": [
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p1",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p1",
+          "24_BEREC_2019_Public_Consultation_Outcome.pdf p3",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p3",
+          "25_BEREC_2026_Switching_and_Termination_of_Contracts.pdf p4",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p118",
+          "24_BEREC_2019_Public_Consultation_Outcome.pdf p18",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p5",
+          "24_BEREC_2019_Public_Consultation_Outcome.pdf p7",
+          "24_BEREC_2019_Public_Consultation_Outcome.pdf p6"
+        ]
+      }
+    ],
+    "Dense": [
+      {
+        "id": "rag-01",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1392
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 2581
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 5252
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 11167
+          }
+        },
+        "top10": [
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p55",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p117",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p16",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p101",
+          "36_arXiv_2010.13119_Survey_Churn_Analysis.pdf p2",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p16",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p54",
+          "36_arXiv_2010.13119_Survey_Churn_Analysis.pdf p1",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p118",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p73"
+        ]
+      },
+      {
+        "id": "rag-02",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1394
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3034
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 4822
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 11600
+          }
+        },
+        "top10": [
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "04_Q3_Churn_Review_Deck.pptx p9",
+          "35_arXiv_2509.22654_Churn_ML_Analysis.pdf p5",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p40",
+          "36_arXiv_2010.13119_Survey_Churn_Analysis.pdf p2",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p37",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p96",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7"
+        ]
+      },
+      {
+        "id": "rag-03",
+        "first_rank": 3,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1345
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 4102
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 6862
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 11446
+          }
+        },
+        "top10": [
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p10",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p9",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p2",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p6",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p53",
+          "15_MSc_NCI_Segmentation_and_Churn_Prediction.pdf p11",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p5",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p9",
+          "15_MSc_NCI_Segmentation_and_Churn_Prediction.pdf p17"
+        ]
+      },
+      {
+        "id": "rag-04",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 463
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 3152
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 5097
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 9702
+          }
+        },
+        "top10": [
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "36_arXiv_2010.13119_Survey_Churn_Analysis.pdf p1",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p22",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p20",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p128",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p13",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p22",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p22",
+          "36_arXiv_2010.13119_Survey_Churn_Analysis.pdf p2",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p18"
+        ]
+      },
+      {
+        "id": "rag-05",
+        "first_rank": 2,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 506
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 2211
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 4184
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 10975
+          }
+        },
+        "top10": [
+          "02_KPI_Handbook_Customer_Retention.pdf p2",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p1",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p30",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p2",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p7",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p5",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p6"
+        ]
+      },
+      {
+        "id": "rag-06",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1355
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3941
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 5725
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 11652
+          }
+        },
+        "top10": [
+          "35_arXiv_2509.22654_Churn_ML_Analysis.pdf p4",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p5",
+          "32_arXiv_2408.16284_Adaptive_Ensemble_Churn.pdf p8",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p85",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "22_BEREC_2018_Draft_Terminating_Contracts_Switching.pdf p21",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p25",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p47",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p32",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p26"
+        ]
+      },
+      {
+        "id": "rag-07",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 531
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3317
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 5360
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 11452
+          }
+        },
+        "top10": [
+          "04_Q3_Churn_Review_Deck.pptx p2",
+          "37_arXiv_1210.6891_Churners_and_Win_Backs.pdf p4",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p122",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p28",
+          "31_arXiv_1911.00558_Churn_Two_Months.pdf p3",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p54",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p53",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p35",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p79",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p41"
+        ]
+      },
+      {
+        "id": "rag-08",
+        "first_rank": 3,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 115
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 1110
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 2759
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 7322
+          }
+        },
+        "top10": [
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p25",
+          "04_Q3_Churn_Review_Deck.pptx p2",
+          "04_Q3_Churn_Review_Deck.pptx p8",
+          "31_arXiv_1911.00558_Churn_Two_Months.pdf p11",
+          "37_arXiv_1210.6891_Churners_and_Win_Backs.pdf p1",
+          "04_Q3_Churn_Review_Deck.pptx p9",
+          "04_Q3_Churn_Review_Deck.pptx p1",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p11",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p183",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p68"
+        ]
+      },
+      {
+        "id": "rag-09",
+        "first_rank": 4,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 619
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3292
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 4714
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 10690
+          }
+        },
+        "top10": [
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p119",
+          "15_MSc_NCI_Segmentation_and_Churn_Prediction.pdf p13",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p45",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4",
+          "15_MSc_NCI_Segmentation_and_Churn_Prediction.pdf p18",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p51",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p52",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p102"
+        ]
+      },
+      {
+        "id": "rag-10",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 213
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 2359
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 5143
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 10972
+          }
+        },
+        "top10": [
+          "04_Q3_Churn_Review_Deck.pptx p5",
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p5",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p49",
+          "30_arXiv_1904.00690_Churn_Big_Data_SNA.pdf p21",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p116",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p8",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4",
+          "35_arXiv_2509.22654_Churn_ML_Analysis.pdf p5",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p123"
+        ]
+      },
+      {
+        "id": "rag-11",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1306
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3903
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 5798
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 9491
+          }
+        },
+        "top10": [
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p15",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p76",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p44",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p81",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p77",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p32",
+          "25_BEREC_2026_Switching_and_Termination_of_Contracts.pdf p26",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p37",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p3",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p80"
+        ]
+      },
+      {
+        "id": "rag-12",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1347
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3868
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 6626
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 12614
+          }
+        },
+        "top10": [
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p38",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p54",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p35",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p35",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p34",
+          "37_arXiv_1210.6891_Churners_and_Win_Backs.pdf p2",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p49",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p36",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p25",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p30"
+        ]
+      },
+      {
+        "id": "rag-13",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1396
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3253
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 5345
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 11246
+          }
+        },
+        "top10": [
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p31",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p25",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p25",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p64",
+          "38_arXiv_1309.3945_Neural_Network_Churn.pdf p1",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p117",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p71",
+          "30_arXiv_1904.00690_Churn_Big_Data_SNA.pdf p3",
+          "38_arXiv_1309.3945_Neural_Network_Churn.pdf p6",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p161"
+        ]
+      },
+      {
+        "id": "rag-14",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 111
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 393
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 2140
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 4924
+          }
+        },
+        "top10": [
+          "22_BEREC_2018_Draft_Terminating_Contracts_Switching.pdf p1",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p1",
+          "24_BEREC_2019_Public_Consultation_Outcome.pdf p1",
+          "25_BEREC_2026_Switching_and_Termination_of_Contracts.pdf p33",
+          "25_BEREC_2026_Switching_and_Termination_of_Contracts.pdf p20",
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p18",
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p1",
+          "25_BEREC_2026_Switching_and_Termination_of_Contracts.pdf p1",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p94",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p14"
+        ]
+      },
+      {
+        "id": "rag-15",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 1364
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 3777
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 6484
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 11329
+          }
+        },
+        "top10": [
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p3",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p3",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p6",
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p8",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p9",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p75",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p7",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p76",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p72",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p124"
+        ]
+      }
+    ],
+    "Hybrid a=0.7": [
+      {
+        "id": "rag-01",
+        "first_rank": 7,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1392
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 2366
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 4468
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 10238
+          }
+        },
+        "top10": [
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p55",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p117",
+          "04_Q3_Churn_Review_Deck.pptx p2",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p16",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p101",
+          "36_arXiv_2010.13119_Survey_Churn_Analysis.pdf p2",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p16",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p54",
+          "36_arXiv_2010.13119_Survey_Churn_Analysis.pdf p1"
+        ]
+      },
+      {
+        "id": "rag-02",
+        "first_rank": 7,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1394
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 2994
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 4822
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 11613
+          }
+        },
+        "top10": [
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "04_Q3_Churn_Review_Deck.pptx p9",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "35_arXiv_2509.22654_Churn_ML_Analysis.pdf p5",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p40",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "36_arXiv_2010.13119_Survey_Churn_Analysis.pdf p2",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p37",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p96"
+        ]
+      },
+      {
+        "id": "rag-03",
+        "first_rank": 2,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1345
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 4102
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 6862
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 13440
+          }
+        },
+        "top10": [
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p10",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p9",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p2",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p6",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p53",
+          "15_MSc_NCI_Segmentation_and_Churn_Prediction.pdf p11",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p9",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7"
+        ]
+      },
+      {
+        "id": "rag-04",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 463
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 3152
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 5097
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 9720
+          }
+        },
+        "top10": [
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "36_arXiv_2010.13119_Survey_Churn_Analysis.pdf p1",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p22",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p20",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p128",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p13",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p22",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p22",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "36_arXiv_2010.13119_Survey_Churn_Analysis.pdf p2"
+        ]
+      },
+      {
+        "id": "rag-05",
+        "first_rank": 2,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 506
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 2211
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 4184
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 11015
+          }
+        },
+        "top10": [
+          "02_KPI_Handbook_Customer_Retention.pdf p2",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p1",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p30",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p2",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p5",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p5",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p2"
+        ]
+      },
+      {
+        "id": "rag-06",
+        "first_rank": 4,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1355
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3941
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 6649
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 11854
+          }
+        },
+        "top10": [
+          "35_arXiv_2509.22654_Churn_ML_Analysis.pdf p4",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p5",
+          "32_arXiv_2408.16284_Adaptive_Ensemble_Churn.pdf p8",
+          "01_Data_Dictionary_Telco_Churn.pdf p2",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p85",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "22_BEREC_2018_Draft_Terminating_Contracts_Switching.pdf p21",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p25",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p47",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p32"
+        ]
+      },
+      {
+        "id": "rag-07",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 531
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3317
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 5360
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 10590
+          }
+        },
+        "top10": [
+          "04_Q3_Churn_Review_Deck.pptx p2",
+          "37_arXiv_1210.6891_Churners_and_Win_Backs.pdf p4",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p122",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p28",
+          "31_arXiv_1911.00558_Churn_Two_Months.pdf p3",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p54",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p53",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p35",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p79",
+          "03_Retention_Playbook_and_SOP.pdf p1"
+        ]
+      },
+      {
+        "id": "rag-08",
+        "first_rank": 4,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 531
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 921
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 1517
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 6430
+          }
+        },
+        "top10": [
+          "04_Q3_Churn_Review_Deck.pptx p2",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p25",
+          "04_Q3_Churn_Review_Deck.pptx p9",
+          "04_Q3_Churn_Review_Deck.pptx p8",
+          "04_Q3_Churn_Review_Deck.pptx p1",
+          "02_KPI_Handbook_Customer_Retention.pdf p2",
+          "31_arXiv_1911.00558_Churn_Two_Months.pdf p11",
+          "37_arXiv_1210.6891_Churners_and_Win_Backs.pdf p1",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p11",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p183"
+        ]
+      },
+      {
+        "id": "rag-09",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 313
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 2259
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 4714
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 10748
+          }
+        },
+        "top10": [
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p119",
+          "15_MSc_NCI_Segmentation_and_Churn_Prediction.pdf p13",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p45",
+          "15_MSc_NCI_Segmentation_and_Churn_Prediction.pdf p18",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p51",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p52"
+        ]
+      },
+      {
+        "id": "rag-10",
+        "first_rank": 10,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 213
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 2359
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 5143
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 10989
+          }
+        },
+        "top10": [
+          "04_Q3_Churn_Review_Deck.pptx p5",
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p5",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p49",
+          "30_arXiv_1904.00690_Churn_Big_Data_SNA.pdf p21",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p116",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p8",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4",
+          "03_Retention_Playbook_and_SOP.pdf p1"
+        ]
+      },
+      {
+        "id": "rag-11",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1306
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3903
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 5798
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 9743
+          }
+        },
+        "top10": [
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p15",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p76",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p44",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p81",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p77",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p32",
+          "01_Data_Dictionary_Telco_Churn.pdf p2",
+          "25_BEREC_2026_Switching_and_Termination_of_Contracts.pdf p26",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p37",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p3"
+        ]
+      },
+      {
+        "id": "rag-12",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1347
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3868
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 6626
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 12356
+          }
+        },
+        "top10": [
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p38",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p54",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p35",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p34",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p35",
+          "37_arXiv_1210.6891_Churners_and_Win_Backs.pdf p2",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p49",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p1",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p36",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p25"
+        ]
+      },
+      {
+        "id": "rag-13",
+        "first_rank": 7,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1396
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3253
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 5345
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 11649
+          }
+        },
+        "top10": [
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p31",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p25",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p25",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p64",
+          "38_arXiv_1309.3945_Neural_Network_Churn.pdf p1",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p117",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p7",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p71",
+          "30_arXiv_1904.00690_Churn_Big_Data_SNA.pdf p3",
+          "38_arXiv_1309.3945_Neural_Network_Churn.pdf p6"
+        ]
+      },
+      {
+        "id": "rag-14",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 107
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 393
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 2837
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 4924
+          }
+        },
+        "top10": [
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p1",
+          "22_BEREC_2018_Draft_Terminating_Contracts_Switching.pdf p1",
+          "24_BEREC_2019_Public_Consultation_Outcome.pdf p1",
+          "25_BEREC_2026_Switching_and_Termination_of_Contracts.pdf p33",
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p18",
+          "25_BEREC_2026_Switching_and_Termination_of_Contracts.pdf p20",
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p1",
+          "25_BEREC_2026_Switching_and_Termination_of_Contracts.pdf p1",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p94",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p14"
+        ]
+      },
+      {
+        "id": "rag-15",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 1364
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 3777
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 5284
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 9493
+          }
+        },
+        "top10": [
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p3",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p3",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p6",
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p8",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p1",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p1",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p9",
+          "24_BEREC_2019_Public_Consultation_Outcome.pdf p3",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p75",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p3"
+        ]
+      }
+    ],
+    "Hybrid + rerank (default)": [
+      {
+        "id": "rag-01",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 1325
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 3228
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 5065
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 11240
+          }
+        },
+        "top10": [
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "04_Q3_Churn_Review_Deck.pptx p2",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p14",
+          "36_arXiv_2010.13119_Survey_Churn_Analysis.pdf p1",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p117",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p55",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p40",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p16",
+          "36_arXiv_2010.13119_Survey_Churn_Analysis.pdf p2",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p24"
+        ]
+      },
+      {
+        "id": "rag-02",
+        "first_rank": 2,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1394
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 3033
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 4242
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 10165
+          }
+        },
+        "top10": [
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "04_Q3_Churn_Review_Deck.pptx p9",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p16",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "04_Q3_Churn_Review_Deck.pptx p8",
+          "35_arXiv_2509.22654_Churn_ML_Analysis.pdf p3",
+          "35_arXiv_2509.22654_Churn_ML_Analysis.pdf p5",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p56"
+        ]
+      },
+      {
+        "id": "rag-03",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 1392
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 4126
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 6321
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 13132
+          }
+        },
+        "top10": [
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p9",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p9",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7",
+          "15_MSc_NCI_Segmentation_and_Churn_Prediction.pdf p17",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p10",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p1"
+        ]
+      },
+      {
+        "id": "rag-04",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 463
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.6666666666666666,
+            "context_chars": 3152
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.4,
+            "context_chars": 5891
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 12577
+          }
+        },
+        "top10": [
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p28",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p1",
+          "22_BEREC_2018_Draft_Terminating_Contracts_Switching.pdf p23",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p20",
+          "15_MSc_NCI_Segmentation_and_Churn_Prediction.pdf p5",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p18",
+          "36_arXiv_2010.13119_Survey_Churn_Analysis.pdf p2"
+        ]
+      },
+      {
+        "id": "rag-05",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 313
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 2211
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 4955
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 11728
+          }
+        },
+        "top10": [
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "02_KPI_Handbook_Customer_Retention.pdf p2",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p5",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p5",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p3",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p2",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p7",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p1"
+        ]
+      },
+      {
+        "id": "rag-06",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 1387
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 3909
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 6633
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 13022
+          }
+        },
+        "top10": [
+          "01_Data_Dictionary_Telco_Churn.pdf p2",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p106",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p106",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p5",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p107",
+          "12_MSc_Strathmore_Churn_Prediction_Corrective_Actions.pdf p109",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p32",
+          "35_arXiv_2509.22654_Churn_ML_Analysis.pdf p4",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p86",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p47"
+        ]
+      },
+      {
+        "id": "rag-07",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 275
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 2132
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3755
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 8119
+          }
+        },
+        "top10": [
+          "04_Q3_Churn_Review_Deck.pptx p9",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "01_Data_Dictionary_Telco_Churn.pdf p2",
+          "04_Q3_Churn_Review_Deck.pptx p2",
+          "37_arXiv_1210.6891_Churners_and_Win_Backs.pdf p4",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p79",
+          "31_arXiv_1911.00558_Churn_Two_Months.pdf p5",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p41",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p28"
+        ]
+      },
+      {
+        "id": "rag-08",
+        "first_rank": 2,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 531
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 1270
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 2683
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 7405
+          }
+        },
+        "top10": [
+          "04_Q3_Churn_Review_Deck.pptx p2",
+          "04_Q3_Churn_Review_Deck.pptx p8",
+          "04_Q3_Churn_Review_Deck.pptx p9",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p25",
+          "03_Retention_Playbook_and_SOP.pdf p2",
+          "04_Q3_Churn_Review_Deck.pptx p1",
+          "02_KPI_Handbook_Customer_Retention.pdf p2",
+          "35_arXiv_2509.22654_Churn_ML_Analysis.pdf p4",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p11",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p2"
+        ]
+      },
+      {
+        "id": "rag-09",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 1392
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.6666666666666666,
+            "context_chars": 3087
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.4,
+            "context_chars": 5635
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 11439
+          }
+        },
+        "top10": [
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "15_MSc_NCI_Segmentation_and_Churn_Prediction.pdf p20",
+          "33_arXiv_2607.10260_Churn_Segmentation_Marketing.pdf p9",
+          "15_MSc_NCI_Segmentation_and_Churn_Prediction.pdf p18",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4",
+          "32_arXiv_2408.16284_Adaptive_Ensemble_Churn.pdf p8",
+          "15_MSc_NCI_Segmentation_and_Churn_Prediction.pdf p13",
+          "02_KPI_Handbook_Customer_Retention.pdf p2"
+        ]
+      },
+      {
+        "id": "rag-10",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 1364
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 4120
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 6829
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 12769
+          }
+        },
+        "top10": [
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "03_Retention_Playbook_and_SOP.pdf p1",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p3",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p5",
+          "35_arXiv_2509.22654_Churn_ML_Analysis.pdf p5",
+          "02_KPI_Handbook_Customer_Retention.pdf p1",
+          "04_Q3_Churn_Review_Deck.pptx p2",
+          "35_arXiv_2509.22654_Churn_ML_Analysis.pdf p5",
+          "34_arXiv_2608.26151_Explainable_AI_Churn_CRM.pdf p4"
+        ]
+      },
+      {
+        "id": "rag-11",
+        "first_rank": null,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1092
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3382
+          },
+          "5": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 5750
+          },
+          "10": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 10898
+          }
+        },
+        "top10": [
+          "01_Data_Dictionary_Telco_Churn.pdf p2",
+          "14_MSc_NCI_Churn_Prediction_Telecom_ML.pdf p12",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p57",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p24",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p77",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p44",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p76",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p44",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p32",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p3"
+        ]
+      },
+      {
+        "id": "rag-12",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 1373
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 4079
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 6636
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 12717
+          }
+        },
+        "top10": [
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p3",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p35",
+          "31_arXiv_1911.00558_Churn_Two_Months.pdf p7",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p21",
+          "37_arXiv_1210.6891_Churners_and_Win_Backs.pdf p2",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p54",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p30",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p35",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p38",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p25"
+        ]
+      },
+      {
+        "id": "rag-13",
+        "first_rank": 1,
+        "by_k": {
+          "1": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "context_chars": 1393
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 4082
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 6702
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 12773
+          }
+        },
+        "top10": [
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p7",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p133",
+          "30_arXiv_1904.00690_Churn_Big_Data_SNA.pdf p3",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p25",
+          "10_PhD_Hertfordshire_2024_Churn_Prediction_Optimization.pdf p17",
+          "38_arXiv_1309.3945_Neural_Network_Churn.pdf p1",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p31",
+          "11_PhD_ISCTE_2022_Churn_Prediction_Customer_Segmentation.pdf p161",
+          "30_arXiv_1904.00690_Churn_Big_Data_SNA.pdf p4",
+          "13_MSc_ISCTE_2023_Churn_Thesis.pdf p62"
+        ]
+      },
+      {
+        "id": "rag-14",
+        "first_rank": 2,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1360
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "context_chars": 3856
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 6608
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 9931
+          }
+        },
+        "top10": [
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p21",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p26",
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p21",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p3",
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p20",
+          "25_BEREC_2026_Switching_and_Termination_of_Contracts.pdf p5",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p1",
+          "25_BEREC_2026_Switching_and_Termination_of_Contracts.pdf p20",
+          "24_BEREC_2019_Public_Consultation_Outcome.pdf p1",
+          "24_BEREC_2019_Public_Consultation_Outcome.pdf p23"
+        ]
+      },
+      {
+        "id": "rag-15",
+        "first_rank": 4,
+        "by_k": {
+          "1": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 1361
+          },
+          "3": {
+            "hit": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "context_chars": 3774
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "context_chars": 6521
+          },
+          "10": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "precision": 0.1,
+            "context_chars": 12386
+          }
+        },
+        "top10": [
+          "22_BEREC_2018_Draft_Terminating_Contracts_Switching.pdf p3",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p6",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p3",
+          "20_BEREC_2010_Best_Practices_Consumer_Switching.pdf p3",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p5",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p7",
+          "26_BEREC_2026_Public_Consultation_Outcome.pdf p8",
+          "21_BEREC_2010_Draft_Switching_Public_Consultation.pdf p75",
+          "23_BEREC_2019_Terminating_Contracts_Switching_Provider.pdf p3",
+          "25_BEREC_2026_Switching_and_Termination_of_Contracts.pdf p4"
+        ]
+      }
+    ]
+  }
+}

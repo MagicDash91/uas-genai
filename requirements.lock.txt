@@ -1,0 +1,32 @@
+# Exact versions installed in the venv the experiments ran with (Python 3.12.6, Windows 10).
+# Generated 2026-12-23 from requirements.txt + runtime extras; install with: pip install -r requirements.lock.txt
+fastapi==0.141.1
+uvicorn==0.52.1
+python-multipart==0.0.32
+python-dotenv==1.2.2
+anthropic==0.125.0
+pydantic==2.12.3
+langgraph==0.2.45
+langchain-core==0.3.63
+langsmith==0.1.147
+langchain-text-splitters==0.3.8
+langchain-huggingface==0.3.1
+sentence-transformers==4.1.0
+qdrant-client==1.20.0
+rank-bm25==0.2.2
+pandas==2.1.4
+numpy==1.26.3
+scikit-learn==1.5.1
+scipy==1.15.3
+matplotlib==3.8.2
+pypdf==5.4.0
+python-pptx==1.0.2
+reportlab==4.4.3
+deepeval==4.1.1
+torch==2.7.1+cpu  # CPU wheel: pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+transformers==5.8.0
+fastmcp==3.2.4
+psycopg==3.3.4
+confluent-kafka==2.16.2
+tavily-python==0.7.22
+requests==2.33.1

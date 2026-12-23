@@ -1,0 +1,18 @@
+{
+  "_doc": "Ground truth for the retrieval experiment (eval/experiments/retrieval_k.py). Each RAG case lists the evidence it needs. One evidence item = a source file prefix plus phrases that must ALL appear in a chunk (case-insensitive). A retrieved chunk is relevant if it matches any item; Recall@k = share of items matched in the top k. Written by hand from the expected answers in golden.json and checked against the chunk texts (python eval/experiments/retrieval_k.py --check-labels).",
+  "rag-01": [{"source": "02_KPI", "all": ["churn rate", "definition"]}, {"source": "02_KPI", "all": ["20%"]}],
+  "rag-02": [{"source": "03_Retention", "all": ["AutoPay Migration", "electronic check"]}],
+  "rag-03": [{"source": "02_KPI", "all": ["high-risk", "1.5"]}],
+  "rag-04": [{"source": "03_Retention", "all": ["maximum retention cost per customer"]}],
+  "rag-05": [{"source": "02_KPI", "all": ["risk tier", "48 hours"]}],
+  "rag-06": [{"source": "01_Data", "all": ["DQ-1", "TotalCharges"]}],
+  "rag-07": [{"source": "03_Retention", "all": ["Step 1", "Data extraction"]}, {"source": "03_Retention", "all": ["Step 7"]}],
+  "rag-08": [{"source": "04_Q3", "all": ["Actions agreed for next quarter"]}],
+  "rag-09": [{"source": "02_KPI", "all": ["0.80", "0.75"]}],
+  "rag-10": [{"source": "03_Retention", "all": ["Fiber Experience Care", "Network Operations"]}],
+  "rag-11": [{"source": "03_Retention", "all": ["Data Protection Officer"]}],
+  "rag-12": [{"source": "10_PhD", "all": ["HEOMGA", "SMOTE", "ADASYN"]}],
+  "rag-13": [{"source": "11_PhD", "all": ["93.94"]}],
+  "rag-14": [{"source": "23_BEREC", "all": ["30 days"]}],
+  "rag-15": [{"source": "20_BEREC", "all": ["empowered"]}]
+}

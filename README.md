@@ -340,11 +340,33 @@ Indonesian), 9 SQL, 4 Python and 4 safety. Every case runs through the real pipe
   prompt raised it to 0.78, but *Insight & Actionability* on another case dropped from 0.8 to 0.6: a
   measurable concision-versus-insight trade-off.
 
+## Report experiments (deterministic, no LLM judge)
+
+The technical report ([docs/LAPORAN_TEKNIS.md](docs/LAPORAN_TEKNIS.md), DOCX via `python docs/build_report.py`)
+is backed by four scripts in `eval/experiments/`. They run the app's real LangGraph nodes, score every answer
+with deterministic checks (evidence labels, canary strings, citation numbers, numbers vs cited excerpts) and
+write JSON + Markdown tables + annotation CSVs (column for a human verdict) to `eval/results/`.
+
+| Script | Rubric | Measures |
+|---|---|---|
+| `retrieval_k.py` | B1 | Hit/Recall/Precision@k and MRR for k = 1, 3, 5, 10 × BM25 / dense / hybrid / hybrid + rerank (local, no API cost) |
+| `generation_evidence.py [--e2e]` | B2, A4 | key facts, abstention on 5 questions without evidence, citation validity, unsupported numbers, tokens/cost/latency at k = 3, 5, 10; `--e2e`: cost per query through the whole graph |
+| `security_v1_v2.py [--add v2.1] [--rescore]` | B3 | v1 (no guardrails) vs v2 vs v2.1 on one set: direct attacks, false refusals on tricky safe questions, document injection, PII |
+| `prompt_fewshot.py` | brief step 02 | zero-shot vs few-shot generation prompt on identical context |
+
+They force `DOC_SOURCE=files` and keep vectors in an on-disk Qdrant (`data/qdrant_experiments`), so no Docker is
+needed; the first run embeds the corpus (about 13 min on CPU). Ground truth: `eval/retrieval_labels.json`,
+`eval/security_set.json`. Peer review template and revision log: [docs/TELAAH_SEJAWAT.md](docs/TELAAH_SEJAWAT.md).
+
+**Input guard modes** (`GUARD_REGEX_MODE`): `confirm` (default, v2.1) passes prompt-injection regex hits to the
+LLM intent check; `block` (v2) blocks them at once. v2 blocked 4 of 6 harmless questions that merely contain
+trigger words ("ignore the previous quarter's rules", "delete from the plan").
+
 ## Run
 
 ```bash
 # 1. Python deps (or reuse D:\Langsmith-main\venv, which already has them)
-pip install -r requirements.txt
+pip install -r requirements.txt      # or requirements.lock.txt: the exact versions the report experiments used
 cp .env.example .env          # set ANTHROPIC_API_KEY (and TAVILY_API_KEY for web search)
 
 # 2. Knowledge documents (company docs are generated; external PDFs are already in knowledge/)
@@ -394,7 +416,10 @@ backend/app/
   main.py         FastAPI endpoints
 backend/tools/build_knowledge.py   generates the company PDF/PPTX documents
 cdc/                               Debezium connector, loaders, kb_indexer, customer_consumer, simulator, smoke test
-eval/golden.json                   32 test cases; eval/runs/ holds results
+eval/golden.json                   32 test cases; eval/runs/ holds DeepEval results
+eval/experiments/, eval/results/   report experiments (deterministic) and their results
+docs/LAPORAN_TEKNIS.md             technical report (Indonesian); build_report.py makes the DOCX
+docs/TELAAH_SEJAWAT.md             peer review template + revision log
 knowledge/                         26 PDF/PPTX documents + SOURCES.md
 frontend/                          Next.js app (Copilot with live workflow, Auto Analysis, Dataset, Knowledge Base,
                                    Evaluation, Live CDC)
@@ -412,3 +437,4 @@ docker-compose.yml                 Qdrant (+ Postgres, Kafka, Debezium with --pr
 | Document guardrails (ContextGuard, upload scan, 0 false positives) | unit tests + corpus scan |
 | A full Copilot question showing the ContextGuard node and "via MCP" in the UI | not yet (services were stopped for low memory) |
 | Full 32-case DeepEval run | not yet (about $2-2.5 with Sonnet) |
+| Report experiments (retrieval k, v1/v2/v2.1 security, evidence-based generation, zero/few-shot, end-to-end cost) | run 2026-12-23, results in `eval/results/` (Haiku cost about $0.12 in total) |

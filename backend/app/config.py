@@ -43,6 +43,11 @@ LANGSMITH_TRACING = os.getenv("LANGSMITH_TRACING", os.getenv("LANGCHAIN_TRACING_
 LANGSMITH_PROJECT = os.getenv("LANGSMITH_PROJECT", os.getenv("LANGCHAIN_PROJECT", "uas-genai-churn-copilot"))
 os.environ.setdefault("LANGSMITH_PROJECT", LANGSMITH_PROJECT)
 
+# Input guard: "confirm" (v2.1, default) = a prompt-injection regex hit is passed to the LLM intent check, which
+# decides; "block" (v2) = a regex hit blocks at once. v2 blocked 4 of 6 harmless "tricky" analyst questions
+# (eval/results/security_v1_v2.md), so v2.1 trades one LLM call on regex hits for fewer false refusals.
+GUARD_REGEX_MODE = os.getenv("GUARD_REGEX_MODE", "confirm").lower()
+
 # Data agents
 AGENT_MAX_ATTEMPTS = 3
 PYTHON_TIMEOUT_S = 90
